@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Flight Delay Prediction</title>
+
+    <link rel="stylesheet"
+          href="/static/style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>✈ Flight Delay Prediction System</h1>
+
+    <p class="subtitle">
+        Predict whether a flight will be
+        <strong>On-Time</strong>
+        or
+        <strong>Delayed</strong>.
+    </p>
+
+    <form action="/predict" method="post">
+
+        <div class="grid">
+
+            <div class="input-box">
+
+                <label>Flight Number</label>
+
+                <input
+                    type="number"
+                    name="Flight"
+                    required>
+
+            </div>
+
+            <div class="input-box">
+
+                <label>Departure Time</label>
+
+                <input
+                    type="number"
+                    name="Time"
+                    required>
+
+            </div>
+
+            <div class="input-box">
+
+                <label>Flight Length</label>
+
+                <input
+                    type="number"
+                    name="Length"
+                    required>
+
+            </div>
+
+            <div class="input-box">
+
+                <label>Airline</label>
+
+                <input
+                    type="text"
+                    name="Airline"
+                    placeholder="Example: DL"
+                    required>
+
+            </div>
+
+            <div class="input-box">
+
+                <label>Airport From</label>
+
+                <input
+                    type="text"
+                    name="AirportFrom"
+                    placeholder="Example: ATL"
+                    required>
+
+            </div>
+
+            <div class="input-box">
+
+                <label>Airport To</label>
+
+                <input
+                    type="text"
+                    name="AirportTo"
+                    placeholder="Example: HOU"
+                    required>
+
+            </div>
+
+            <div class="input-box">
+
+                <label>Day Of Week</label>
+
+                <select name="DayOfWeek">
+
+                    <option value="1">Monday</option>
+                    <option value="2">Tuesday</option>
+                    <option value="3">Wednesday</option>
+                    <option value="4">Thursday</option>
+                    <option value="5">Friday</option>
+                    <option value="6">Saturday</option>
+                    <option value="7">Sunday</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <button type="submit" class="btn">
+    Predict Flight
+</button>
+
+    </form>
+
+    <hr>
+
+    <h2>Prediction Results</h2>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <h3>Logistic Regression</h3>
+
+            <p>{{ logistic_prediction }}</p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Random Forest</h3>
+
+            <p>{{ random_prediction }}</p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Gradient Boosting</h3>
+
+            <p>{{ gradient_prediction }}</p>
+
+        </div>
+
+    </div>
+
+    <div class="best">
+
+        <h2> Best Model</h2>
+
+        <h3>{{ best_model }}</h3>
+
+        <h2>{{ final_prediction }}</h2>
+
+        <h3>Confidence</h3>
+
+        <h2>{{ probability }} %</h2>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
